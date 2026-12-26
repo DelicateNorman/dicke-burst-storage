@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Storing a Dicke burst},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}QUANTUM OPTICS \quad / \quad COLLECTIVE DECAY}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sech}{\operatorname{sech}}
+\DeclareMathOperator{\tr}{tr}
+\begin{document}
+{\Huge\bfseries\color{ink}Storing a Dicke burst\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{How many temporal modes can capture the entire pulse?}
+Take $N$ identical fully excited two-level emitters decaying collectively into one lossless Markov channel. In a rotating frame, use time $x$ in units of $1/N$ times the single-emitter lifetime. The normalized symmetric amplitude on $[0,\infty)^N$ is
+\[
+ \Psi_N(x)=\sqrt{\frac{N!}{N^N}}\exp\left[-\frac1{2N}
+   \left(\sum_i x_i+\sum_{i<j}|x_i-x_j|\right)\right].
+\]
+For a fixed subspace $S$ of $\HH=L^2([0,\infty),\mathbb C)$ let $\Pi_S$ be the orthogonal projection. Define
+\[
+ D_N=\min\left\{d\ge1:\ \sup_{\dim S=d}
+             \norm{\Pi_S^{\otimes N}\Psi_N}^2\ge\tfrac12\right\}.
+\]
+The modes may depend on $N$ and must be chosen before the burst. Success requires that all photons occupy these modes. Their occupations within $S$ are unrestricted.
+
+
+\subt{Open question}
+For $d\ge1$ modes let $N_d=\max\{N\ge1:D_N\le d\}$, the largest ensemble size allowing success probability at least one half in the supremum sense. Let $c=0.20919272268\ldots$ be defined exactly in Section 1. Does there exist a constant $0<\Lambda<\infty$ such that
+\[
+ \boxed{\displaystyle N_d=(\Lambda+o(1))\,\frac{\ee^{d/c}}{d}
+                   \quad\text{as }d\to\infty?}
+\]
+No monotonicity of the optimal probability in $N$ is assumed.
+
+\subt{Partial theorem submitted for review}
+We obtain $D_N=c(\log N+\log\log N)+O(1)$. Thus the proposed normalization stays bounded above and away from zero. Sections 2--11 give preliminary bounds. Sections 12--21 sharpen both sides using an integrated approximation inequality and conditional control of one fluctuation direction. The remaining bounded uncertainty in mode count allows a fixed multiplicative uncertainty in ensemble size.
+
+\page{1 \quad The scales in the question}
+The collective emission rate after $j-1$ photons have left is $j(N+1-j)$ in units of the single-emitter rate [1,2]. For sorted times $X_1<\cdots<X_N$ with $X_0=0$, the amplitude is proportional to the product of no-emission amplitude factors and the square roots of these decay rates. In scaled time,
+\[
+ \sum_{j=1}^N j(N+1-j)(X_j-X_{j-1})
+ =\sum_{i}X_i+\sum_{i<j}|X_i-X_j|.
+\]
+The product of the scaled rates is $(N!)^2/N^N$. Dividing by the number of orderings in the probability density gives exactly $\Psi_N$ on page 1. In particular under the law $|\Psi_N|^2$ the ordering of labels is uniform and independent of the sorted values, with
+\[
+ X_j-X_{j-1}=\frac{N E_j}{j(N+1-j)},\qquad E_j\ {\rm independent\ Exp}(1).
+                                                                         \tag{1}
+\]
+The success probability is the squared norm of the projection onto the full symmetric $N$-particle subspace over $S$. It is well defined for complex modes and tends to one along increasing spans of a complete basis. Thus $D_N$ is finite even without an attainment argument.
+
+\subt{Two constants}
+Define $M(L)$ as the maximum mass of an interval of length $L$ for the Gumbel law of distribution function $\exp(-\ee^{-z})$. Equating the endpoint densities gives
+\[
+ M(L)=(1-\ee^{-L})\exp[-L/(\ee^L-1)],\qquad M(L_*)=\tfrac12 .
+\]
+Indeed the right endpoint of the maximizing interval is $-\log(L/(\ee^L-1))$. The function increases from zero to one, with strictly positive derivative, the right endpoint density. A measurable set of length $L$ has mass at most $M(L)$ since the interval is a density superlevel set.
+
+For modulus $r\in(0,1)$ set
+\[
+ \kk(r)=\int_0^{\pi/2}\frac{\dd\theta}{\sqrt{1-r^2\sin^2\theta}},\quad
+ \gamma(L)=\pi\frac{\kk(\ee^{-L/2})}{\kk(\sqrt{1-\ee^{-L}})},\qquad
+ c=\frac1{2\gamma(L_*)}.
+\]
+The function $\gamma$ is positive, smooth and decreasing. Sections 5 and 6 explain this exponent. One finds $L_*\simeq1.48239919761509$ and $\gamma(L_*)\simeq2.390140505797$.
+
+\page{2 \quad The pulse center}
+Below, $a=\log N$ and $T=N^{-1}\sum_i x_i$ is the empirical center. Constants in inequalities may depend on fixed compact intervals but not on $N$. We work with sufficiently large $N$ throughout. Formula (1) gives
+\[
+ T=\sum_{j=1}^N E_j/j.
+\]
+Thus $T$ has the law of the maximum of $N$ independent unit exponentials by their sorted spacings, or by Laplace transforms. The density of $T-a$ is
+$\ee^{-z}(1-\ee^{-z}/N)^{N-1}$ for $z\ge-a$. Its distance in total variation from the Gumbel law is $O(N^{-1})$. In fact the change of variable $u=\ee^{-z}$ compares $(1-u/N)_+^{N-1}$ with $\ee^{-u}$. For $u\le N/2$ the exponents differ by at most $C(u+u^2)/N$ and both densities are at most $\ee^{-u/2}$. The remaining tails are exponentially small.
+
+\subt{Sample centers}
+The time $x_i$ of one labelled photon has $\E(x_i-T)^2\le C$. Here and below expectations concern time sampling under $|\Psi_N|^2$. To see the bound, let
+\[
+ p_j=j/(N+1),\qquad b_j=\log\frac{p_j}{1-p_j},\qquad s_j=\min(j,N+1-j).
+\]
+One has
+\[
+ X_j-T=\sum_{h\le j}\frac{h-1}{h(N+1-h)}E_h-\sum_{h>j}\frac{E_h}{h}.
+                                                                         \tag{2}
+\]
+The sum of squared coefficients is $O(1/s_j)$ by comparison with inverse square tails. The mean equals
+\[
+ \frac{N}{N+1}\left(H_j+H_N-H_{N-j}\right)-H_N,
+\]
+where $H_k$ is a harmonic sum and $H_0=0$. Thus it differs from $b_j$ by $O(1/s_j+\log N/N)$. Averaging over ranks proves the bound since $N^{-1}\sum_j b_j^2$ is bounded by integral comparison.
+
+Let $m$ denote the mean of the first $\lfloor N/2\rfloor$ labelled coordinates. Conditional on the sorted list this is sampling without replacement, so $\E(m-T)^2=O(1/N)$. Both means contain the same independent shift $E_1$, with coefficient one. The total variation distance between two translates of its density is at most the translation difference in absolute value. Therefore $m-a$ differs in total variation from Gumbel by $O(N^{-1/2})$.
+
+\page{3 \quad A weighted shape estimate}
+Write $F(z)=(1+\ee^{-z})^{-1}$ and $w(z)=F(z)(1-F(z))$. Let $m_i$ be the mean of the other $N-1$ labelled times and $j_i$ the rank of $x_i$. We need
+\[
+ \boxed{\displaystyle
+ \E\sum_i\frac{(F(x_i-m_i)-j_i/N)^2}{w(x_i-m_i)^{3/2}}\ \le C .}             \tag{3}
+\]
+This weight controls errors in the tails of the pulse, where changing the temporal coordinate will stretch the integration measure.
+
+At rank $j$ put $Z=N(X_j-T)/(N-1)=x_i-m_i$ and $D=Z-b_j$. For each fixed positive even integer $r$, $\norm D_{L^r}\le C_r/\sqrt{s_j}$. Indeed the deterministic mean error follows from Section 2, and the centered version of (2) has squared coefficient sum $O(1/s_j)$. Expanding the even moment, each surviving index occurs at least twice by centering. Each resulting power sum of order $l\ge2$ in the absolute coefficients is at most the squared sum to the power $l/2$. The exponential variables have all required moments.
+
+For $j<N$ also $\E\exp(7|D|/4)\le C$. The coefficients in $Z$ have magnitude at most $N/[2(N-1)]$, so their products with $7/4$ stay uniformly below one for large $N$. For a centered unit exponential the log moment generating function $-t-\log(1-t)$ is bounded above by $Ct^2$ on that compact range. For $j=N$ the coefficients are nonnegative and bounded, so $\E\exp(-7D/4)\le C$ still holds.
+
+\subt{Applying the estimates}
+Put $p=p_j$ and $q=F(Z)$. For $j<N$ use
+\[
+ q-p=2\sinh(D/2)\sqrt{p(1-p)q(1-q)},\qquad
+ q(1-q)\ge p(1-p)\ee^{-|D|}.
+\]
+The expected quotient in (3) with $p$ replacing $j/N$ is at most
+$C\sqrt{p(1-p)}\,\E[D^2\ee^{3|D|/2}]\le C\sqrt{p(1-p)}/s_j$
+by H\"older with exponents $8,8/7$. The squared correction contributes at most $CN^{-2}[p(1-p)]^{-3/2}$. Both bounds sum to $O(1)$ by $p(1-p)\asymp s_j/N$. At $j=N$ the exact quotient is $\ee^{-Z/2}(1+\ee^{-Z})$, with bounded expectation by the one-sided estimate. This proves (3).
+
+\page{4 \quad What a successful subspace must contain}
+Put $u_b(x)=\sqrt{w(x-b)}=1/[2\cosh((x-b)/2)]$, a unit vector on the line, and let $v_b$ be its normalized restriction to the positive half-line. Use the first half of the labels to define $m$ as in Section 2. Write $r=N-\lfloor N/2\rfloor$. After sampling these labels, let $\psi$ be the conditional normalized wave function of the remaining $r$ coordinates. This mathematical conditioning gives an upper bound even when no measurement is performed.
+
+\subt{A bounded mean number outside one conditional mode}
+Let $P_m$ project onto $v_m$ and put $A=\sum_{i\ {\rm remaining}}(I-P_m)_i$. We have
+\[
+ \E\langle\psi,A\psi\rangle\le C .
+\]
+Indeed a probability proportional to $w(x-m)$ on $[0,\infty)$ satisfies a uniform Poincaré inequality for $m\ge0$. Its density is comparable to $\exp(-|x-m|)$ and one can subtract the value at $m$. On either side of that point integrate by parts to obtain
+$\int_0^b g^2\ee^{-x}\dd x\le4\int_0^b |g'|^2\ee^{-x}\dd x$ for real $g(0)=0$, first for finite $b$, then by a limit. Apply this to a one-coordinate slice divided by $v_m$. The logarithmic derivatives of $\Psi_N$ and $v_m$ are $1/2-j_i/N$ and $1/2-F(x_i-m)$ almost everywhere. Integrating the bound gives $C\E\sum_{i\ {\rm remaining}}(F(x_i-m)-j_i/N)^2=O(1)$ by (3), Lipschitz continuity of $F$ and $\E|m-m_i|^2=O(N^{-1})$. The continuous piecewise smooth slices have no jumps at the ordering boundaries.
+
+\subt{All photons in the subspace}
+For $d$-dimensional $S$ let $D=\dist(v_m,S)$. For any unit $\phi$ in $S^{\otimes r}$,
+\[
+ \langle\phi,(I+A)^{-1}\phi\rangle
+ =\int_0^1\langle\phi,s^A\phi\rangle\dd s
+ \le\int_0^1[1-(1-s)D^2]^r\dd s\le\frac1{(r+1)D^2}.
+\]
+The compressed norm comes from the tensor factors $P_m+s(I-P_m)$. By weighted Cauchy--Schwarz and disregarding the projection on the sampled labels, for $b>0$ we get
+\[
+ \norm{\Pi_S^{\otimes N}\Psi_N}^2
+ \le \Prob\{\dist(v_m,S)\le b/\sqrt N\}+C/b^2 .                            \tag{4}
+\]
+\page{5 \quad A logarithmic kernel for pulse shifts}
+For a compact interval $I$ of length $L>0$ set
+\[
+ k(z,y)=-\log|\tanh((z-y)/4)|.
+\]
+There is a probability $\mu_I$ supported on $I$ whose potential $\int k(z,y)\dd\mu_I(y)$ equals $\gamma(L)$ for all $z\in I$. To verify this, send $z$ to $s=\ee^{z/2}$, taking the interval to $[A,B]$ with $A/B=\ee^{-L/2}$. The kernel becomes $\log|(s+t)/(s-t)|$ in the transformed variables. Use the probability
+\[
+ \frac{C\dd t}{\sqrt{(t^2-A^2)(B^2-t^2)}},\qquad
+ C=\frac{B}{\kk(\sqrt{1-A^2/B^2})}.
+\]
+Normalization follows on substituting $t^2=A^2+(B^2-A^2)\sin^2\theta$.
+
+\subt{Value of the potential}
+For $0<s<A$ its derivative is
+\[
+ C\int_{A^2}^{B^2}\frac{\dd u}{(u-s^2)\sqrt{(u-A^2)(B^2-u)}}
+ =\frac{\pi C}{\sqrt{(A^2-s^2)(B^2-s^2)}} .
+\]
+For $A<s<B$ the same integral in principal value is zero. Both facts follow by the sine-square substitution and then $v=\tan\theta$, giving the integral of $2C/[A^2-s^2+(B^2-s^2)v^2]$ on the positive half-line. In the second case the antiderivative is a log ratio with canceling pole limits.
+
+The derivative inside is justified by subtracting the local value of the smooth density near the pole and treating the constant-density log integral directly. Smooth substitutions with nonzero derivative preserve that principal value for a simple pole. The potential is continuous through the endpoints by uniform integrability of the log singularity against inverse square-root weights. For example the density belongs to $L^{3/2}$ on this bounded interval and the local log kernel has arbitrarily small $L^3$ norm on short intervals uniformly in its center.
+
+The potential is zero at $s=0$. Integrating its derivative up to $A$ gives $\pi C\kk(A/B)/B=\gamma(L)$, proving the assertion. In particular for any $d$ nodes $z_j$ of $I$,
+\[
+ \max_{z\in I}\prod_{j=1}^d|\tanh((z-z_j)/4)|\ge\ee^{-d\gamma(L)}             \tag{5}
+\]
+by averaging the logarithm with $\mu_I$.
+
+\page{6 \quad Matching nodes on an interval}
+Choose $d$ distinct nodes $z_j$ at the quantiles $(2j-1)/(2d)$ of $\mu_I$, for $j=1,\ldots,d$. We claim
+\[
+ \max_{z\in I}\prod_{j=1}^d|\tanh((z-z_j)/4)|\le C_0\ee^{-d\gamma(L)} .       \tag{6}
+\]
+The constant is uniform as $L$ ranges over compact subintervals of $(0,\infty)$. Translation has no effect.
+
+\subt{Removing the logarithmic singularity}
+Let $z(v)$ be the quantile map of $\mu_I$ for $v\in[0,1]$. As a function of $q(v)=-\cos(\pi v)$, the map $z(v)$ is smooth with derivative strictly positive, including at both ends. Indeed the density in $z$ has the form $h(z)/\sqrt{(z-l)(l+L-z)}$ for left endpoint $l$, with $h$ positive and analytic on the closed interval. Near $l$ the cumulative integral is an odd analytic function of $\sqrt{z-l}$ with nonzero linear term. Inversion gives an analytic function of $v^2$ for $z-l$, with positive first coefficient. The other endpoint uses $1-v$ in the same way. These bounds are uniform on the stated compact length ranges by the explicit density.
+
+Consequently
+\[
+ \log|\tanh((z(u)-z(v))/4)|=\log|q(u)-q(v)|+R(u,v)
+\]
+with a bounded smooth remainder and bounded first derivatives. This follows by using the divided difference of the smooth quantile function of $q$ and removing the zero of $\tanh$. The midpoint sum of $R(u,\cdot)$ differs from $d$ times its integral by a bounded amount uniformly in $u$.
+
+\subt{The singular part}
+The $q((2j-1)/(2d))$ are the roots of the Chebyshev polynomial $T_d$. Their monic product has magnitude at most $2^{1-d}$ on $[-1,1]$. On the other hand
+\[
+ \int_0^1\log|q(u)-q(v)|\dd v=-\log 2.
+\]
+For instance use the cosine difference identity and integrate $\log|2\sin(\theta/2)|$ over a period. Thus the singular part of the sum is bounded above by $d$ times its integral plus $\log 2$, even when a factor vanishes. Section 5 now proves (6).
+
+\page{7 \quad Distances between translated pulses}
+On the whole line, finite linear combinations of $u_z$ have squared norms comparable, with universal constants, to those of the corresponding normalized Hardy kernels
+\[
+ K_b(\zeta)=\frac{\sqrt{1-b^2}}{1-b\zeta},\qquad b=\tanh(z/4).
+\]
+Here $H^2$ on the disk has norm given by the square sum of Taylor coefficients. Indeed the Gram entries of the kernels are $\sech((z-y)/4)$. With Fourier exponent $-\mathrm i\omega x$ the whole-line pulse has transform $\pi\sech(\pi\omega)\ee^{-\mathrm i\omega z}$ by the beta integral. The Fourier transform of $\sech(x/4)$ is $4\pi\sech(2\pi\omega)$ by the same calculation. The ratio $\sech^2(\pi\omega)/\sech(2\pi\omega)$ lies between one and two, proving comparability by Fourier integration.
+
+For distinct nodes $b_j=\tanh(z_j/4)$ let
+\[
+ B(\zeta)=\prod_j\frac{\zeta-b_j}{1-b_j\zeta}.
+\]
+The distance of $K_b$ from the span of $K_{b_j}$ is $|B(b)|$. Indeed the orthogonal complement consists of functions vanishing at the nodes by the reproducing formula. This space is $BH^2$, with multiplication by $B$ isometric since it has modulus one on the circle. Division by a factor at a zero preserves $H^2$ since the quotient is analytic and the boundary means stay bounded as radii approach one. Taking the supremum of normalized evaluation on this complement gives the distance. The individual factors at $b$ have magnitudes $|\tanh((z-z_j)/4)|$.
+
+\subt{Arbitrary subspaces}
+Suppose a $d$-dimensional subspace $S$ of whole-line functions is within distance $\epsilon<1$ of all pulses with shifts in a compact set $E$ of positive length $L$. Take a maximal-volume basis of the projected pulses, of rank $1\le r\le d$. This exists by continuity and compactness. Cramer's rule bounds the absolute coefficients of each projected pulse by one, since replacing any column cannot increase the volume. Hence the corresponding $r$ actual pulses approximate all the given pulses to within $(r+1)\epsilon$.
+
+The map $x\mapsto |E\cap(-\infty,x]|$ takes $E$ onto $[0,L]$, contracting distances. Compressing all shifts this way only decreases the products. Using (5) on this interval and the norm comparison gives
+\[
+ \ee^{-d\gamma(L)}\le \ee^{-r\gamma(L)}\le C(d+1)\epsilon.                 \tag{7}
+\]
+This step imposes no connectedness condition on $E$.
+
+\page{8 \quad A necessary mode count}
+Suppose a subspace of dimension $d$ has success probability at least $1/2-1/a$, $a=\log N$. This includes near-maximizers if the supremum is at least $1/2$. We may assume $d=O(a)$ by restricting to $d\le (c+1)a$, since the desired lower bound is automatic above that range.
+
+Apply (4) with $b=\sqrt a$. The random center $m-a$ has total variation error $O(N^{-1/2})$ from Gumbel by Section 2. Discarding the tails outside $[-\log a,\log a]$ loses $O(1/a)$ more probability. On this compact window of shifts $z=m-a$ one has
+\[
+ \|u_{a+z}-v_{a+z}\|_{L^2(\R)}\le C\sqrt{a/N},
+\]
+where the truncated pulse is extended by zero. Indeed the deleted squared norm is $F(-a-z)\le a/N$, and normalization adds at most that order in norm.
+
+Extend $S$ by zero and translate it by $-a$. For a fixed sufficiently large constant $C_1$ the compact set
+\[
+ E=\{z\in[-\log a,\log a]:\ \dist(u_z,S_{\rm shifted})\le C_1\sqrt{a/N}\}
+\]
+has Gumbel mass at least $1/2-O(1/a)$. The extremal mass formula of Section 1 forces $|E|\ge L_*-O(1/a)$. Thus $\gamma(|E|)\le\gamma(L_*)+O(1/a)$. By (7),
+\[
+ d\gamma(|E|)\ge \frac a2-\frac12\log a-\log(d+1)-O(1)
+                 \ge \frac a2-\frac32\log a-O(1).
+\]
+Substitution of the upper bound for the exponent gives
+\[
+ \boxed{\displaystyle D_N\ge c(a-3\log a)-O(1).}                           \tag{8}
+\]
+
+\subt{Losses in the argument}
+Two costs remain visible at this order. The conditional number bound required a growing distance threshold to make the probability error of order $1/a$. Then the reduction to actual pulse nodes cost a factor at most $d+1$ in the required accuracy. Both affect the coefficient on the scale $\log a$.
+\page{9 \quad The constructive family of modes}
+Use a shift interval $I$ with endpoints in a fixed compact set and length $L$ in a compact subinterval of $(0,\infty)$. Take the quantile nodes $z_j$ from Section 6 and let $S$ be spanned by the restrictions of $u_{a+z_j}$ to the positive half-line. They are independent by the kernel comparison and analyticity. Set
+\[
+ p=F(x-a),\qquad 2p-1=\cos\theta,\qquad 0\le\theta\le\pi .
+\]
+The measure $u_a^2\dd x$ becomes Lebesgue measure in $p$, which on the positive half-line ranges from $1/(N+1)$ to one. The ratio of two pulse shapes is
+\[
+ \frac{u_{a+z}}{u_a}=\frac{1-b^2}{1-2b\cos\theta+b^2}
+ =P_b(\theta),\qquad b=\tanh(z/4).
+\]
+These functions and their first derivatives are uniformly bounded when $z\in I$. We approximate in $L^2([0,\pi],\dd\theta)$, a stronger norm than that from $\dd p$.
+
+\subt{One space approximates both pulses and fluctuations}
+Let $V_d$ be the span of $P_{b_j}$, where $b_j=\tanh(z_j/4)$. Uniformly in $d$,
+\[
+ \sup_{z\in I}\dist(P_b,V_d)\le C \ee^{-d\gamma(L)},\qquad
+ \dist(g,V_d)\le\frac{C}{d}\norm{g}_{H^1(0,\pi)} .                           \tag{9}
+\]
+To see this, the bounded invertible map taking $\sum_{j\ge0}a_j\zeta^j$ in $H^2$ to $a_0+2\sum_{j\ge1}a_j\cos(j\theta)$ takes $1/(1-b\zeta)$ to $P_b$. The first estimate follows from Sections 6 and 7.
+
+For the second, on $|\zeta|=1/2$ the Blaschke product of Section 7 is at most $\rho^d$ in modulus for some $\rho<1$, since all $b_j$ lie in a fixed compact subinterval of $(-1,1)$. The distance of $\zeta^k$ to the kernel span equals the norm of its projection on $BH^2$, namely the square root of the sum of squared moduli of the first $k+1$ coefficients of $B$, by the orthonormal basis $B\zeta^j$. Cauchy's estimate bounds this by $C2^k\rho^d$. Thus cosine modes through $\eta d$ for small fixed $\eta>0$ have exponentially small errors. The remaining cosine tail is bounded in norm by $C\norm{g'}_2/d$ by Parseval on the even extension, proving (9).
+
+\page{10 \quad Approximation of a many-photon slice}
+Fix a label $i$. For the other coordinates, denoted collectively by $y$, set $z=m_i-a$. On the set $z\in I$ write
+\[
+ h(\theta;y)=\Psi_N(x_i,y)/u_{m_i}(x_i),\qquad p=F(x_i-a),
+\]
+with $p,\theta$ as in Section 9. Extend $h$ constantly from the point $x_i=0$ to the remaining part of the $\theta$ interval near $\pi$. For almost all $y$ with $z\in I$ the derivative on the physical interval satisfies
+\[
+ \int |\partial_\theta h|^2\dd\theta
+ =\int_0^\infty
+ \frac{|\Psi_N|^2|F(x_i-m_i)-j_i/N|^2}
+      {w(x_i-m_i)\sqrt{w(x_i-a)}}\dd x_i .
+\]
+Indeed $|\dd\theta/\dd x_i|=\sqrt{w(x_i-a)}$ and the logarithmic derivatives were computed in Section 4. The ratio of the two $w$ factors before taking square roots stays between fixed positive constants on this window. Hence (3) and permutation symmetry give
+\[
+ \int_{z\in I}\|\partial_\theta h\|_2^2\dd y\le C/N.                        \tag{10}
+\]
+The integral in $y$ here is ordinary Lebesgue integration. The derivative formula follows first on compact interior intervals and extends by integrability. With $h_0(y)=h(\pi/2;y)$ the fundamental theorem of calculus gives $\norm{h-h_0}_{H^1}\le C\norm{\partial_\theta h}_2$. Also $\int_{z\in I}|h_0|^2\dd y\le C$, since on a fixed interval around $\pi/2$ the measure $u_{m_i}^2\dd x_i$ is comparable to $\dd\theta$ and the full state has unit norm.
+
+\subt{Distance from the prescribed modes}
+Divide the slice by $u_a$. Its two terms are $h_0 P_b$ and $(h-h_0)P_b$ with $b=\tanh(z/4)$. Use the two bounds of (9), respectively, and then (10). For any measurable $|\chi|\le1$ supported in $I$ it follows that
+\[
+ \big\|(I-\Pi_S)_i [\chi(m_i-a)\Psi_N]\big\|
+ \le C\left[\ee^{-d\gamma(L)}+\frac{1}{\sqrt N\,d}\right].                  \tag{11}
+\]
+Here the norm includes all coordinates. Multiplication by $\chi(m_i-a)$ is constant on each slice. The approximating subspace is common to all slices and labels.
+
+\page{11 \quad From slices to a success probability}
+Write $I_*$ for the maximizing Gumbel interval of length $L_*$. Let $J>1$ be fixed for the moment and enlarge it by $J/a$ on each side to form $I$. Take $\chi$ piecewise linear, equal to one except within $1/a$ of the endpoints inside $I$, zero outside, and tapering to zero at the endpoints. Set
+\[
+ Y=\chi(T-a)\Psi_N .
+\]
+The cost in norm of changing $\chi(T-a)$ to $\chi(m_i-a)$ is at most $Ca/N$ on $\Psi_N$, by the Lipschitz bound and $\E(x_i-T)^2\le C$. The projections in different coordinates commute. Thus $I_{\rm op}-\Pi_S^{\otimes N}\le\sum_i (I_{\rm op}-\Pi_S)_i$, where $I_{\rm op}$ is the identity. By (11),
+\[
+ \norm{Y-\Pi_S^{\otimes N}Y}
+ \le C\left[\frac{a}{\sqrt N}+\sqrt N\,\ee^{-d\gamma(|I|)}+\frac1d\right].
+\]
+The constant can be taken independent of $J$ once $N$ is sufficiently large depending on $J$, by using fixed compact ranges for $I$.
+
+Take
+\[
+ d=\left\lceil\frac{a+2\log a}{2\gamma(|I|)}\right\rceil
+   =c(a+2\log a)+O_J(1).
+\]
+The error is at most $C_2/a$ with $C_2$ independent of $J$. By Section 2 and positivity of the endpoint densities, $\norm Y^2\ge1/2+c_0(J-1)/a-O(N^{-1})$ for a constant $c_0>0$. Since $0\le\chi\le1$,
+\[
+ \norm{\Pi_S^{\otimes N}\Psi_N}\norm Y
+ \ \ge\ |\langle\Psi_N,\Pi_S^{\otimes N}Y\rangle|
+ \ \ge\ \norm Y^2-C_2/a .
+\]
+This argument keeps the possible interference between different pulse centers. Taking $J$ sufficiently large yields
+\[
+ \boxed{D_N\le c(a+2\log a)+O(1).}
+\]
+The construction chooses a deterministic subspace. The sampled centers used in proving its performance are never made available to the receiver.
+\page{12 \quad The sharper comparison}
+We now sharpen both bounds. Write $a=\log N$, $h=\log a$, and let $f$ denote the Gumbel density. We prove
+\[
+ D_N=c(a+h)+O(1).
+\]
+The two extra ingredients for necessity are an integrated approximation bound with no factor in $d$, and control of one particular fluctuation direction after conditioning. To improve sufficiency we separate the portion of the pulse far outside the selected delay interval before estimating interference.
+
+\subt{Restriction to physical times}
+Uniformly for at most $C a$ distinct shifts $|z_j|\le2h$ and arbitrary complex coefficients, restricting a combination of whole-line pulses $u_{a+z_j}$ to $x\ge0$ loses a fraction $o(1)$ of its squared norm. In particular separate normalization on the half-line preserves lower distance bounds up to a constant.
+
+Indeed in the variables of Section 9 divide by $u_a$ so the norm is in $\dd p$ on $[0,1]$, and the lost interval has length $1/(N+1)$. Each ratio $P_b$ has denominator
+\[
+ (1+b)^2-4bp,\qquad b=\tanh(z/4).
+\]
+It is positive with minimum at least $c_1/a^2$ for an absolute $c_1>0$. The common denominator of the combination has log derivative $O(a^3)$. On any subinterval of length $a^{-3}$ its maximum to minimum ratio is bounded. The numerator polynomial has degree $O(a)$, so its supremum there is at most $C a^{5/2}$ times its local $L^2$ norm. This follows by expanding in rescaled Legendre polynomials and applying Cauchy--Schwarz, since the standard polynomials have modulus at most one and the sum of the squared normalization factors through degree $k$ on a length-$l$ interval is $(k+1)^2/l$. The same bound up to a constant holds for the quotient. Taking such a subinterval about every point gives the claim by $a^5/N=o(1)$.
+
+\subt{Notation for comparisons}
+For a $d$-dimensional space $S$ on the half-line let $\delta(z)=\dist(v_{a+z},S)$. Below $d\asymp a$ unless otherwise stated. A compact set $E$ of shifts has length $\ell=|E|$. Constants in the next two sections are uniform for $\ell$ in a fixed compact subinterval of $(0,\infty)$.
+
+\page{13 \quad Sampling an arbitrary set}
+For compact $E\subset[-2h,2h]$ take the nondecreasing inverse of its length coordinate $z\mapsto|E\cap(-\infty,z]|$. More precisely use the first point of $E$ at each level. This sends Lebesgue measure on $[0,\ell]$ to the restricted Lebesgue measure on $E$ and can only increase distances. Compose it with the interval quantile of Section 6, denoted here by $Q(v)$ on $[0,\ell]$ (input $0\le v\le1$). Write the resulting map as $Z(v)$.
+
+Put $n=d+1$. For $|t|\le1/4$, sample at
+\[
+ v_i=(i-1/2+t)/n,\quad z_i=Z(v_i),\quad
+ s_i=\sin(\pi(i-1/2)/n),\qquad 1\le i\le n.
+\]
+The distance $D_i$ of $v_{a+z_i}$ from the span of the other $n-1$ pulses satisfies
+\[
+ D_i\ \ge\ C^{-1} n s_i^{-1/2}\exp[-d\gamma(\ell)].                         \tag{12}
+\]
+Indeed Sections 7 and 12 give a constant times the product of the other $d$ hyperbolic tangent factors as a lower bound. Replacing $Z$ by $Q$ decreases the product. For the interval product split each log factor as in Section 6, with $q(v)=-\cos\pi v$. The sum of the smooth remainders excluding $i$ equals $n[-\gamma(\ell)+\log 2]+O(1)$ by bounded first derivatives and the integral in Section 6.
+
+For the singular part at $t=0$ the product of $|q(v_i)-q(v_j)|$ over $j\ne i$ is $2^{1-n}n/s_i$ by the derivative of $T_n$. In the cosine difference formula only the sine of the half-sum changes with $t$. The log derivative is
+\[
+ \frac{\pi}{n}\sum_{j\ne i}\cot\frac{\pi(i+j-1+2t)}{2n}.
+\]
+Its absolute value is bounded by $2\log(1/s_i)+C$. Indeed each absolute summand including the prefactor is bounded by $2/(i+j-1+2t)+2/(2n-i-j+1-2t)$, by the tangent bound on the nearer half interval. The sums are at most $2\log(n/i)+2\log(n/(n+1-i))+C$, giving the assertion. Thus the perturbation costs at most a factor $Cs_i^{-1/2}$. Combining terms proves (12).
+
+\page{14 \quad An integrated distance bound}
+We will apply the estimate to compact $E$ with
+\[
+ f(z)\ge h^{-2}\ (z\in E),\qquad |E\setminus[-B,B]|\le C h/a
+\]
+for some fixed $B$. Then
+\[
+ \boxed{\displaystyle \int_E \delta(z)^2 f(z)\dd z
+        \ge C^{-1}\exp[-2d\gamma(\ell)].}                                  \tag{13}
+\]
+The small length in the tails matters because replacing the density by its minimum everywhere would lose precision.
+
+\subt{Weighted Gram matrix}
+Set $\lambda_i=f(z_i)Q'(v_i)/n$, comparable to $f(z_i)s_i/n$ by Section 6. Let $G$ be the Gram matrix of $\sqrt{\lambda_i}\,v_{a+z_i}$. Its inverse diagonal is $1/(\lambda_i D_i^2)$ by orthogonal projection or the Schur complement. Hence
+\[
+ \tr(G^{-1})\le C\exp[2d\gamma(\ell)]\,\frac1n\sum_i\frac1{f(z_i)}
+ \le C'\exp[2d\gamma(\ell)] .
+\]
+For the last step the indices outside $[-B,B]$ are in the extreme quantile ranges corresponding to length at most $C h/a$ in total. Their number is at most $C n\sqrt{h/a}+2$ by the inverse square-root endpoint bounds. Even after multiplying this fraction by $h^2$ it stays bounded. On the remaining fixed interval the density has a positive minimum.
+
+The projected columns in $S$ are dependent. Take a Euclidean unit vector of coefficients in their null space. The squared norm of the same combination before projection lies between the least eigenvalue of $G$ and the sum of the squared residual norms. Thus
+\[
+ \sum_i \lambda_i\delta(z_i)^2\ge 1/\tr(G^{-1}).
+\]
+Integrate over $-1/4\le t\le1/4$. Since $Q'(v_i)\dd t/n=\dd Q(v_i)$, the sum integrates over disjoint portions of $[0,\ell]$, then over the corresponding portions of $E$. This proves (13). The space $S$ may be arbitrary, even if no member is itself a pulse.
+
+\page{15 \quad Detecting a missed pulse component}
+For the lower bound it suffices to consider $d\le c(a+h)$ and a space achieving probability at least $1/2-a^{-2}$. By Section 8, $d\asymp a$. Use the sample center $m$ from Section 2, with $z=m-a$. Define
+\[
+ U=\{z\in[-2h,2h]:\delta(z)\le a/\sqrt N\}.
+\]
+Even after dropping projection on the sampled labels, the integrated success outside $U$ is $O(a^{-2})$ by the conditional argument of (4), Gumbel tails and total variation. So $\int_U f\ge1/2-O(a^{-2})$. Section 8 with the enlarged window gives
+\[
+ |U|\le L_*+O(h/a).
+\]
+Indeed the omitted whole-line norms are $O(a/\sqrt N)$, giving $d\gamma(|U|)\ge a/2-O(h)$ by (7). Use $\gamma'(L_*)<0$ by differentiating the elliptic integrals.
+
+Let $\lambda_*$ be the density at the endpoints of the maximizing interval $I_*$. The identity
+\[
+ \int_{U\triangle I_*}|f-\lambda_*|
+ =1/2-\int_U f+\lambda_*(|U|-L_*)
+\]
+shows that $|U\setminus[-B,B]|=O(h/a)$ for a fixed $B$ with $f\le\lambda_*/2$ outside. Thus $W=U\cap\{f\ge h^{-2}\}$ loses Gumbel mass only $O(1/(ah))$. On $W$ we have $|z|\le C\log h$ from the formula for $f$.
+
+\subt{One direction of the fluctuation}
+For $z\in W$ and $\delta=\delta(z)>0$ put
+\[
+ t_m=\frac{(I-\Pi_S)v_m}{\delta},\qquad
+ w_m=\frac{t_m-\delta v_m}{\sqrt{1-\delta^2}}.
+\]
+Thus $w_m$ is unit and orthogonal to $v_m$, and $t_m\perp S$. We claim that integrated over these sample outcomes the mean number of remaining photons in $w_m$ is at most $C h^C/a^2$. We use $h^C$ to denote a fixed power, which may increase between bounds. Only this one direction needs to be controlled so accurately.
+
+\page{16 \quad Why a successful space resolves smooth modes}
+In Section 9 coordinates write $P_b(\theta)$ for the Poisson kernel, extended analytically in $b$ to $|b|<1$. There exists $\kappa>0$ such that
+\[
+ \norm{(I-\Pi_S)u_a\cos(j\theta)}\le C\ee^{-\kappa a}
+                  \quad (0\le j\le\kappa a).
+\]
+All functions are restricted to $x\ge0$. To see this, the vector analytic function
+$H(b)=(I-\Pi_S)u_a P_b$ is bounded on every smaller disk by the cosine expansion. On the compact real set $F_0=\tanh((U\cap[-B,B])/4)$ its norm is at most $a/\sqrt N$. This set has length bounded below, since $U$ has mass near one half and the part outside the fixed interval has vanishing length. The map has derivative bounded below on the fixed interval.
+
+Choose a fixed radius $R<1$ strictly larger than $1/2$ and than $\tanh(B/4)$. On its disk form
+\[
+ V(b)=\int_{F_0}\log\left|\frac{R^2-y b}{R(b-y)}\right|\dd y .
+\]
+This function is continuous by uniform log integrability, harmonic off $F_0$, zero on the circle and nonnegative. It is bounded above by a constant $M$ by integrating the log singularity. On $|b|\le1/2$ it is bounded below by a fixed positive constant by the formula for the disk Green function, compactness and the lower length bound.
+
+For any norm-one functional $\ell_0$ the function
+\[
+ \log|\ell_0 H(b)|+\frac{a}{4M}V(b)
+\]
+is subharmonic off $F_0$ and bounded above uniformly on both boundary parts for large $N$. The maximum principle gives a uniform upper bound. Taking the supremum over such functionals yields exponential smallness of $H$ on $|b|\le1/2$. Its Taylor coefficients are the residuals of $u_a$ and $2u_a\cos(j\theta)$, $j\ge1$. Cauchy's estimate now gives the claim on decreasing $\kappa$.
+
+In particular, uniformly for $w_m$ of Section 15, its pairing with each of these low cosine modes times $u_a$ has modulus at most $C(\ee^{-\kappa a}+\delta)$ since $t_m$ is orthogonal to $S$.
+
+\page{17 \quad Conditional fluctuation estimate}
+For an unmeasured label $i$ fix the other coordinates $y$ as in Section 10. Both $m$ and $m_i$ depend only on $y$. We have
+\[
+ \E|m-m_i|^4=O(N^{-2}).
+\]
+Indeed (2) and the centered moment argument of Section 3 give bounded fourth moment for a labelled $x_j-T$, by averaging over ranks (the fourth powers of $b_j$ have bounded average). Sample half the list by randomly pairing the ordered values and choosing one of each pair by independent fair signs, omitting one uniformly selected value first if needed. This gives a uniform half-sample. Conditional on the pairs, the fourth moment about their combined mean is bounded by $C N^{-4}$ times the square of the sum of squared pair differences by expansion in the signs. The latter square has expectation $O(N^2)$ by Cauchy--Schwarz and the labelled fourth moments. The omitted label changes the mean with fourth moment $O(N^{-4})$, as does leaving one label out to form $m_i$.
+
+For $z=m-a\in W$ discard $|m-m_i|>1$ at probability cost $O(N^{-2})$ per label. On the remaining set form $H_i(\theta;y)=\Psi_N(x_i,y)/u_m(x_i)$ with the constant extension in Section 10. The derivative squared has integral in $\theta,y$ bounded by $C h^C/N$. In fact its integrand in $x_i,y$ is
+\[
+ \frac{|\Psi_N|^2 |F(x_i-m)-j_i/N|^2}{w(x_i-m)\sqrt{w(x_i-a)}} .
+\]
+Here $w(\cdot)$ denotes the logistic density. Ratios for shifts separated by $s$ are at most $\ee^{|s|}$, so (3) bounds the term using $m_i$ in the numerator by $C h^C/N$. The change in $F$ is at most $C|m-m_i| w(x_i-m)$ by integration over the shift. Its squared contribution has the same bound by the second moment estimate.
+
+The constant part $H_i(\pi/2;y)u_m$ pairs to zero with $w_m$. After division by $u_a$ the rest is $g=(H_i-H_i(\pi/2;y))P_b$, $b=\tanh(z/4)$. Its squared $H^1$ norm integrated in $y$ is at most $C h^C/N$, since $1/(1-|b|)$ grows at most as a power of $h$. The cosine tail beyond $\kappa a$ has norm at most $C\norm g_{H^1}/a$. The lower modes paired after multiplication by $u_a$ cost at most $C\sqrt a(\ee^{-\kappa a}+\delta)\norm g_2$ by Section 16. Squaring, integrating and summing over $i$ gives the claim of Section 15. The integral of each squared pairing is exactly the conditional occupation contribution averaged over the sample, by cancellation of its marginal density.
+
+\page{18 \quad A bound at every distance threshold}
+Condition on the sampled labels as in Section 4. At $z\in W$ with $\delta>0$ project the remaining normalized state onto the sector having no $w_m$ photons and at least $r/2$ in $v_m$, where $r$ is the remaining count. These number operators commute. Let $p$ be the lost squared norm. Integrated over these samples it is $O(h^C/a^2+1/N)=O(1/a)$ by Sections 4 and 17 and Markov's inequality.
+
+On the retained sector the squared norm after projection away from $t_m$ on every site is bounded by $(1-\delta^2)^{r/2}$ times the original squared norm there. Indeed split by the subset of sites in $v_m$. The other sites are orthogonal to the plane of $v_m,w_m$. Projection away from $t_m$ preserves this decomposition into orthogonal sectors indexed by the subset of sites in that plane. Each $v_m$ contributes a squared factor $1-\delta^2$. Since $t_m\perp S$, success for the remaining labels is bounded by the same test.
+
+Put $s=N\delta(z)^2$ and $u=\ee^{-s/4}$. The conditional success probability for the remaining labels is at most
+\[
+ F_0(s)+C p,\qquad
+ F_0(s)=\min\{(1+\ee^{-s/4})/2,\ 2\ee^{-s/4}\}.
+\]
+Indeed success is at most $2u+2p$ by the triangle inequality. The complementary probability is at least $(1-u)(1-p)/2-p$ by applying $\norm{x+y}^2\ge\norm x^2/2-\norm y^2$ to the failure projection. The case $\delta=0$ needs just the bound one.
+
+Let $\nu$ be the probability measure on $[0,\infty)$ with survival function $F_0$. For $t\ge0$ put $E_t=W\cap\{N\delta^2\le t\}$, $M_t=\int_{E_t}f$ and $\Delta_t=M_t-1/2$. The integrated bound, the discarded regions of Section 15 and the total variation estimate in Section 2 imply
+\[
+ 1/2-C/a\le \int_W F_0(N\delta^2) f
+            =\int M_t\dd\nu(t).
+ \tag{14}
+\]
+This use of conditional projections gives a necessary condition on the original, preselected space. It does not grant the receiver access to any observed time.
+
+\page{19 \quad A bounded loss in the mode count}
+Put $J=\int(\Delta_t)_+\dd\nu(t)$. For all $t$,
+\[
+ \int_{E_t} (1-F_0(N\delta^2)) f\le(\Delta_t)_++J+C/a .
+\]
+Indeed the left side is $\int_{s<t}(M_t-M_s)\dd\nu(s)$ by nesting. Use (14) to bound the integral of the negative part of $\Delta_s$ by $J+C/a$. Since $1-F_0(u)\ge c_1\min(1,u)$, we obtain
+\[
+ N\int_{E_t}\delta^2 f\le C(1+t)((\Delta_t)_++J+1/a).                       \tag{15}
+\]
+
+Write $H=c(a+h)-d\ge0$. For $\Delta_t>0$ we have $L_*+c_2\Delta_t\le|E_t|\le L_*+O(h/a)$ by the maximal interval mass and bounded density. Thus $(13)$ and $(15)$ give
+\[
+ C^{-1}\exp(c_3 H+c_4 a\Delta_t)
+ \le aN\exp[-2d\gamma(|E_t|)]
+ \le C(1+t)(1+a\Delta_t+aJ).
+\]
+Here $c_j>0$ are independent of $t,N$. The first inequality uses $2c\gamma(L_*)=1$, $d\asymp a$ and the strictly negative derivative at $L_*$. Taking logs and absorbing $\log(1+a\Delta_t)$ into a constant plus $c_4 a\Delta_t/2$ gives
+\[
+ a(\Delta_t)_+\le C[1+\log(1+t)+\log(1+aJ)]
+\]
+also for nonpositive $\Delta_t$. Integrate against $\nu$, whose tail is exponential. This proves $aJ=O(1)$ since $x\le C(1+\log(1+x))$ forces $x$ bounded.
+
+By (14) we now have $\int|\Delta_t|\dd\nu(t)=O(1/a)$. Some $t\in[1,2]$ therefore satisfies $|\Delta_t|=O(1/a)$. For this $t$, $|E_t|\ge L_*-O(1/a)$ by the positive derivative of the maximal interval mass at $L_*$. Using (13) and (15) again gives
+\[
+ C^{-1}\exp(c_3 H)\le aN\exp[-2d\gamma(|E_t|)]\le C .
+\]
+Thus $D_N\ge c(a+h)-O(1)$. The argument applies to near-maximizers and uses no assumption of attainment.
+
+\page{20 \quad Delays beyond the chosen interval}
+Use the same construction as Section 11, now with
+\[
+ d=\left\lceil\frac{a+h}{2\gamma(|I|)}\right\rceil=c(a+h)+O_J(1).
+\]
+Here $J>1$ again denotes the fixed enlargement parameter, unrelated to the integral in Section 19. For $|z|\le2h$ outside $I$ at distance at least $2/a$ we claim
+\[
+ \dist(v_{a+z},S)>a/\sqrt N .
+\]
+This is a lower bound on the error for our chosen space, needed to control interference with the part of the state outside the selected delay range.
+
+At either endpoint of $I$, the product in (6) is also bounded below by $C^{-1}\ee^{-d\gamma(|I|)}$. Indeed $|T_d|=1$ at both Chebyshev endpoints and the midpoint sum of the smooth remainder in Section 6 has bounded error in either direction. There are at least $c_1 d/\sqrt a$ quantile nodes within $1/a$ of that endpoint for large $N$, by the inverse square-root density with uniform constants. On moving outward by at least $2/a$, every one of these factors grows by at least a factor two for large $a$, since $\tanh x$ is linear to first order near zero and increasing. All other factors can only increase. Thus the product outside is at least
+\[
+ C^{-1}\exp[-d\gamma(|I|)+c_2d/\sqrt a].
+\]
+By the distance comparison of Section 7 and the restriction estimate of Section 12 including this extra point, this gives the claim. Indeed $d/\sqrt a$ grows like $\sqrt a$, dominating any fixed multiple of $h$.
+
+\subt{The cost of a far sample}
+Write $P=\Pi_S^{\otimes N}$. Let $H$ now denote the event that the sample shift $m-a$ is outside $I$ at distance at least $2/a$. Then
+\[
+ \norm{P\,\mathbf1_H\Psi_N}\le C/a .
+\]
+For the part within $[-2h,2h]$ drop projection on the sampled coordinates and apply the inverse-number estimate of Section 4 with threshold $a/\sqrt N$. The mask depends only on sampled coordinates, as required. Outside that range the original probability is $O(a^{-2})$ by Section 2. Constants can be chosen independently of fixed $J$ once $N$ is sufficiently large depending on $J$.
+
+\page{21 \quad Controlling interference}
+As in Section 11 set $Y=\chi(T-a)\Psi_N$ and put $Z=\Psi_N-Y$. With the new $d$ that section gives
+\[
+ \norm{(I_{\rm op}-P)Y}\le C/\sqrt a,\qquad
+ \norm{PY}^2\ge 1/2+[c_0(J-1)-C]/a-O(N^{-1}).
+\]
+To use this squared error bound it remains to control $\Re\langle PY,PZ\rangle$. Split $Z$ by the location of $m-a$.
+
+\begin{itemize}
+\item Within $2/a$ of either endpoint of $I$, the corresponding part $Z_1$ has norm $O(a^{-1/2})$ by bounded Gumbel density and Section 2. As the original amplitudes are nonnegative,
+\[
+ \Re\langle PY,PZ_1\rangle
+ \ge-\norm{(I_{\rm op}-P)Y}\norm{Z_1}\ge-C/a.
+\]
+\item Inside $I$ farther than $2/a$ from both ends, a nonzero part of $Z$ requires $|T-m|\ge1/a$. Its norm is $O(a/\sqrt N)$ by the sample variance.
+\item On the exterior event $H$ of Section 20 use
+$P\mathbf1_H Z=P\mathbf1_H\Psi_N-P\mathbf1_H Y$.
+The first term has norm $O(1/a)$. The second has norm $O(a/\sqrt N)$ by the sample variance since $T-a$ must lie in $I$ when $Y$ is nonzero.
+\end{itemize}
+Boundaries here are null. We conclude $\norm{P\Psi_N}^2\ge 1/2+[c_0(J-1)-C']/a-O(N^{-1})$. The constants are uniform for every fixed $J$ once $N$ is sufficiently large depending on $J$. Choosing $J$ large proves the matching upper bound.
+
+\subt{Inverting the comparison}
+Define $N_d=\max\{N\ge1:D_N\le d\}$. This is finite by the lower bound and nonempty for $d\ge1$. Since $c(\log N+\log\log N)$ is eventually increasing and equals $d+c\log(b/c)+o(1)$ at $N=\lfloor b\,\ee^{d/c}/d\rfloor$ for fixed $b>0$, taking $b$ sufficiently small and sufficiently large yields
+\[
+ 0<\liminf d\,\ee^{-d/c}N_d\le\limsup d\,\ee^{-d/c}N_d<\infty .
+\]
+This does not require monotonicity of $D_N$. We have no proof that the two limits agree.
+
+\page{22 \quad The remaining uncertainty}
+\includegraphics[width=\linewidth]{nodes.png}
+
+{\small Panel A uses the limiting density of $T-\log N$. The endpoints are approximately $-0.65125736$ and $0.83114184$. In panel B the ten dots are the shifts from Section 6. The line is the normalized Hardy kernel distance in Section 7 multiplied by $\exp(10\gamma(L_*))$. The horizontal axis is a pulse shift. This illustrates the approximation problem and is not a finite-$N$ success curve.}
+
+
+\subt{Why a multiplicative constant?}
+Increasing the receiver dimension by one multiplies the natural ensemble scale by a factor tending to $\exp(1/c)$. The question asks whether at each integer dimension the largest permissible ensemble is asymptotically a fixed fraction or multiple of that scale.
+
+The present estimates allow fixed factors in the weighted distance inequality, in the response of the conditional state to this distance, and in the choice of the transition region for the constructive family. Tracking only exponential rates in $d$ would be insufficient to resolve those factors. An upper and a lower bound differing by a fixed additive number of modes also leave the question open.
+
+\subt{Checking the constant}
+The code \texttt{constant.py} brackets $L_*$ by monotonicity and evaluates $\kk(r)$ through the classical arithmetic-geometric mean formula $\pi/[2\operatorname{AGM}(1,\sqrt{1-r^2})]$. The separate computation in \texttt{figure.py} integrates the logarithmic potential directly at five interior locations as a floating-point diagnostic.
+
+\page{23 \quad Finite input checks}
+A simple test of any proposed upper bound on performance uses spaces spanned by distinct unnormalized functions $f_i(x)=\exp(-b_i x)$ with positive rational $b_i$. Their Gram matrix is $G_{ij}=1/(b_i+b_j)$. Write $A_{i_1\cdots i_N}$ for the inner product of $\Psi_N$ with the indicated tensor product of functions. The exact probability for this span is
+\[
+ A^\top(G^{-1})^{\otimes N} A
+\]
+with the tensor flattened into a column. This follows from the projection formula using the Gram matrix. The test family may be far from optimal.
+
+\subt{Recursive evaluation}
+For a vector $k$ of nonnegative integer label counts, put $n=\sum_i k_i$. Set $C(0)=1$ and
+\[
+ C(k)=\frac{\sum_{i:k_i>0} k_i C(k-e_i)}
+             {\sum_i b_i k_i + n(N+1-n)/(2N)}.
+\]
+Then $A_{i_1\cdots i_N}=\sqrt{N!/N^N}\,C(k)$ for the corresponding counts. Indeed integrate the ordered time gaps in succession. While $n$ coordinates remain, their summed decay rate for the gap is the denominator, using (1) for the amplitude contribution. There are $k_i$ choices of the next labelled coordinate with exponential rate $b_i$. All permutations are counted, including those exchanging identical rates.
+
+\subt{Examples}
+The following entries are rounded values from the interval tests in \texttt{capture.py}. Different columns use the indicated fixed sets of rates.
+\[
+\begin{array}{cccc}
+ \toprule
+ N&\{1/4\}&\{1/4,1/2\}&\{1/2,1,3/2\}\\
+ \midrule
+ 2&0.888889&0.960000&0.993197\\
+ 8&0.434739&0.613891&0.870387\\
+ 16&0.106819&0.330447&0.657929\\
+ \bottomrule
+\end{array}
+\]
+For example $D_{16}\le3$ follows. The code uses exact rational arithmetic and contracts one tensor coordinate at a time, storing counts separately for the two blocks already transformed and yet to be transformed. The independent check in \texttt{direct.py} enumerates permutations and contracts the full tensors through $N=4$. These examples need not attain the optimal probability.
+
+\page{24 \quad Relation to other emission questions}
+\begin{enumerate}
+ \item V. Paulisch, M. Perarnau-Llobet, A. Gonz\'alez-Tudela and J. I. Cirac,
+ \href{https://arxiv.org/abs/1805.00712v2}{Quantum metrology with one-dimensional superradiant photonic states}. This work studies waveguide states from collective decay and their phase sensitivity.
+ \item M. Perarnau-Llobet, A. Gonz\'alez-Tudela and J. I. Cirac, \href{https://arxiv.org/abs/1910.03323v2}{Multimode Fock states with large photon number: effective descriptions and applications in quantum metrology}. Their Section IV and particularly Eq.~(23) and Fig.~6 study overlap with two- and three-mode descriptions of the collective burst. We optimize over arbitrary temporal subspaces and ask for a threshold as $N$ grows.
+ \item B. Lemberger and K. M\o lmer, \href{https://arxiv.org/abs/2009.11687}{Radiation Eigenmodes of Dicke Superradiance}. Their leading radiation eigenmode accounts for a large fraction of mean emitted photon number. The full projected probability depends on the joint occupations.
+ \item C. Niehof, N. S. Bassler and C. Genes, \href{https://arxiv.org/abs/2611.18413v1}{Number fluctuations and particle loss in Dicke superradiance}. This work concerns variations in emitter number, loss and emission traces. We hold the initial number fixed and collect a single ideal Markovian output.
+\item F. Belliardo, A. Chu, M. Koppenh\"ofer and A. A. Clerk, \href{https://arxiv.org/abs/2603.13130v2}{Extracting information from a superradiant burst using simple measurements}. Their optimized temporal filter targets information from a homodyne readout. We consider lossless projection of the entire emitted state.
+\end{enumerate}
+
+\subt{Distinct operational criteria}
+If $\widehat n_S$ counts photons in the retained modes, the two possible figures of merit obey
+\[
+ 1-\E(N-\widehat n_S)
+ \ \le\ \Prob\{\widehat n_S=N\}
+ \ \le\ \E\widehat n_S/N .
+\]
+A small mean number outside the retained modes can be sufficient. A small mean \emph{fraction} outside can coexist with zero probability of capturing the entire pulse. For example a state with exactly one photon outside always fails once, independently of $N$.
+
+The present criterion permits any state in the retained symmetric tensor space, including superpositions of occupation numbers. It excludes feedback on the observed delay and postselection of a new subspace after observing part of a burst. Our comparison is within the ideal scaled model, without losses, drive during emission or propagation delays. It does not estimate the complexity of a particular optical circuit.
+\end{document}

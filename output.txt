@@ -1,0 +1,38 @@
+endpoints [-0.65125736158778 +/- 2.63e-15] [0.83114183602731 +/- 5.63e-15]
+shortest half-mass interval width [1.48239919761509 +/- 4.01e-15]
+capacity exponent [2.3901405057968 +/- 3.43e-14]
+mode coefficient [0.20919272268193 +/- 2.12e-15]
+verified [2, 4, [1], 888888, 888889]
+verified [2, 4, [1, 2], 959999, 960001]
+verified [2, 2, [1, 2, 3], 993197, 993198]
+verified [4, 2, [1, 2, 3], 962935, 962936]
+verified [8, 4, [1], 434739, 434740]
+verified [8, 4, [1, 2], 613891, 613892]
+verified [8, 2, [1, 2, 3], 870386, 870387]
+verified [16, 4, [1], 106819, 106820]
+verified [16, 4, [1, 2], 330447, 330448]
+verified [16, 2, [1, 2, 3], 657929, 657930]
+verified [32, 4, [1, 2], 97426, 97427]
+12 exact tensor checks
+31 false or malformed rows rejected
+weighted trace bound 6 -0.25 0 1.103708105 1.223687905
+weighted trace bound 6 -0.25 0.15 2.796340247 1.223456743
+weighted trace bound 6 0.0 0 1.774446531 1.223907845
+exterior gain 6 8.16227507
+weighted trace bound 6 0.0 0.15 4.681508243 1.223699004
+weighted trace bound 6 0.25 0 1.087198731 1.223687905
+weighted trace bound 6 0.25 0.15 2.60661907 1.223456743
+weighted trace bound 12 -0.25 0 1.14027028 1.239157653
+weighted trace bound 12 -0.25 0.15 6.919909843 1.239069007
+weighted trace bound 12 0.0 0 1.836288418 1.239223908
+exterior gain 12 21.98266345
+weighted trace bound 12 0.0 0.15 13.00309622 1.23914161
+weighted trace bound 12 0.25 0 1.122459712 1.239157653
+weighted trace bound 12 0.25 0.15 6.398606736 1.239069007
+weighted trace bound 24 -0.25 0 1.155522866 1.246401026
+weighted trace bound 24 -0.25 0.15 34.41142361 1.246363366
+weighted trace bound 24 0.0 0 1.861507503 1.246418588
+exterior gain 24 94.89043492
+weighted trace bound 24 0.0 0.15 75.91598578 1.246382589
+weighted trace bound 24 0.25 0 1.137300614 1.246401026
+weighted trace bound 24 0.25 0.15 31.60044709 1.246363366
